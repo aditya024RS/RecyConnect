@@ -34,6 +34,7 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD}
       # Tell backend where the frontend lives (for CORS)
       FRONTEND_URL: http://localhost:5173
+      FRONTEND_URLS: http://localhost:5173,http://127.0.0.1:5173
     depends_on:
       - postgres
     networks:
@@ -45,8 +46,8 @@ services:
     build:
       context: ./frontend
       args:
-        # During build, bake in the API URL
-        VITE_API_BASE_URL: http://localhost:8080
+        # Keep empty to use same-origin proxying through nginx by default
+        VITE_API_BASE_URL: ""
     container_name: recyconnect-frontend
     ports:
       - "5173:80" # Map host port 5173 to container port 80 (nginx)

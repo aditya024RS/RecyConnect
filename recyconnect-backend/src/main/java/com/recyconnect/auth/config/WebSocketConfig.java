@@ -7,18 +7,25 @@ import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBr
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
 
+import java.util.Arrays;
+
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
-    @Value("${app.frontend-url}")
-    private String frontendUrl;
+    @Value("${app.frontend-urls}")
+    private String frontendUrls;
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
+        String[] allowedOrigins = Arrays.stream(frontendUrls.split(","))
+            .map(String::trim)
+            .filter(origin -> !origin.isEmpty())
+            .toArray(String[]::new);
+
         // This is the endpoint the frontend will connect to for the WebSocket handshake.
         registry.addEndpoint("/ws")
-                .setAllowedOrigins(frontendUrl) // Your frontend URL
+            .setAllowedOrigins(allowedOrigins)
                 .withSockJS();
     }
 

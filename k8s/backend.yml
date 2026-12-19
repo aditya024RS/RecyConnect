@@ -59,6 +59,8 @@ spec:
             # For Local K8s NodePort access
             - name: FRONTEND_URL
               value: "http://localhost:30000"
+            - name: FRONTEND_URLS
+              value: "http://localhost:30000,http://127.0.0.1:30000"
 ---
 apiVersion: v1
 kind: Service

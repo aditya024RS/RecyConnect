@@ -1,8 +1,7 @@
 import axios from 'axios';
+import { buildAuthBaseUrl } from './endpoints';
 
-// Use the same environment variable
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
-const API_URL = `${BASE_URL}/auth/`;
+const API_URL = `${buildAuthBaseUrl()}/`;
 
 const signup = (name, email, password) => {
   return axios.post(API_URL + 'register', { name, email, password });

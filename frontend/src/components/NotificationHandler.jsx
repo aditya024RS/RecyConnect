@@ -3,6 +3,7 @@ import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import { toast } from 'react-toastify';
 import { jwtDecode } from 'jwt-decode';
+import { buildWsUrl } from '../services/endpoints';
 
 const NotificationHandler = () => {
   useEffect(() => {
@@ -18,7 +19,7 @@ const NotificationHandler = () => {
     // Let's assume for now the JWT 'sub' is the User ID.
 
     const client = new Client({
-      webSocketFactory: () => new SockJS('http://localhost:8080/ws'),
+      webSocketFactory: () => new SockJS(buildWsUrl()),
       reconnectDelay: 5000,
     });
 

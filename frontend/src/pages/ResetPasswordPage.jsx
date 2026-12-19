@@ -30,13 +30,22 @@ const ResetPasswordPage = () => {
       toast.error('Passwords do not match.');
       return;
     }
+    if (newPassword.length < 8) {
+      toast.error('Password must be at least 8 characters long.');
+      return;
+    }
     setLoading(true);
     try {
       const response = await authService.resetPassword(token, newPassword);
       toast.success(response.data);
       navigate('/login');
     } catch (error) {
-      toast.error(error.response?.data || 'Failed to reset password.');
+      const responseData = error.response?.data;
+      const errorMessage =
+        typeof responseData === 'string'
+          ? responseData
+          : responseData?.newPassword || responseData?.token || 'Failed to reset password.';
+      toast.error(errorMessage);
       console.error(error);
     } finally {
       setLoading(false);

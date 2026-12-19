@@ -52,9 +52,11 @@ const HomePage = () => {
               <Link to="/services" className="bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 hover:shadow-xl transition-all transform hover:-translate-y-1">
                 Find Recyclers
               </Link>
-              <Link to="/signup" className="bg-white text-green-600 font-bold py-3 px-8 rounded-full shadow-md border border-green-100 hover:border-green-300 transition-all">
-                Join Now
-              </Link>
+              {!token && (
+                <Link to="/signup" className="bg-white text-green-600 font-bold py-3 px-8 rounded-full shadow-md border border-green-100 hover:border-green-300 transition-all">
+                  Join Now
+                </Link>
+              )}
             </div>
           </motion.div>
 

@@ -3,6 +3,7 @@ import SockJS from 'sockjs-client';
 import { Stomp } from '@stomp/stompjs';
 import { toast } from 'react-toastify';
 import api from '../services/api';
+import { buildWsUrl } from '../services/endpoints';
 
 const NotificationContext = createContext();
 
@@ -52,7 +53,7 @@ export const NotificationProvider = ({ children }) => {
 
     fetchNotifications();
 
-    const stompClient = Stomp.over(() => new SockJS('http://localhost:8080/ws'));
+    const stompClient = Stomp.over(() => new SockJS(buildWsUrl()));
     stompClient.debug = () => {}; // Silence logs
 
     stompClient.connect({}, () => {

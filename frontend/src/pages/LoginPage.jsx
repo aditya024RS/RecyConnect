@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 
 import Input from "../components/Input";
 import authService from "../services/authService";
+import { buildOauth2GoogleUrl } from "../services/endpoints";
 
 const LoginPage = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -14,8 +15,6 @@ const LoginPage = () => {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
-
-  const BACKEND_URL = 'http://localhost:8080';
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -133,7 +132,7 @@ const LoginPage = () => {
         </div>
         <div className="space-y-4">
           <a
-            href={`${BACKEND_URL}/oauth2/authorization/google`}
+            href={buildOauth2GoogleUrl()}
             className="w-full flex items-center justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
           >
             <FcGoogle className="w-5 h-5 mr-2" />
